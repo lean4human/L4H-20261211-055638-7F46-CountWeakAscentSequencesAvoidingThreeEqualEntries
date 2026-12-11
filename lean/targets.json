@@ -24,6 +24,30 @@
           "value": "目标给出适用于每个长度的精确递推。状态只记录各可选值还能出现的次数，以及严格小于前缀末项的可选值个数。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique empty function supplies the length-zero count. A singleton zero has available values zero and one with remaining capacities one and two. The cut is zero and every zero-step extension count is one.",
+        "correspondence": {
+          "conclusion": "At every length the cardinality equals the explicit recurrence value. Length zero has value one, and positive lengths start at the singleton zero.",
+          "correspondence": "Each paper definition is represented explicitly. The finite codomain preserves the full class because the weak ascent bound limits each entry to at most its zero-based index.",
+          "definitions": "The Lean filters express the same weak ascent words and the same forbidden triples. The recursion expresses an exact enumeration via remaining occurrence capacities and the rank threshold for a new weak ascent.",
+          "hypotheses": "Lengths and entries are nonnegative, nonempty words start at zero, and each later entry is bounded by one plus the weak ascents wholly inside the preceding prefix.",
+          "reviewer": "site-review-v1T2AH7m7l80Q6CYeBkJzmu4P99WQtcgdTZa6aW37qA",
+          "scope": "The target answers the independently listed all-equal pattern case on page fifteen. Conjecture Three Point One concerns a different avoidance condition and compares its count with semi-Baxter permutations.",
+          "source_statement": "Section Three asks for the enumeration of the remaining length-three patterns. The first row of Table Two identifies the all-equal pattern, and Section One defines the counts and the empty word."
+        },
+        "dependencies": "The target imports Mathlib for natural recursion, finite types, finite filtering and finite summation. The paper defines the class and poses its enumeration question. The recurrence has an explicit base and transition.",
+        "domains": "Natural lengths index finite words of natural entries. At a positive zero-based index the preceding prefix has at most the index minus one adjacent pairs, so the allowed entry is at most that index. This validates the finite codomain.",
+        "evidence": {
+          "audit_sha256": "120d36b067d1248073ef38a668890445d60d37a36e6856972d52bc2caf8dee6c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "858c03eea288c0b7035eee5027bbfc62f16cbf972ad194874d459bae4af631ed"
+        },
+        "nonvacuity": "The left side counts words defined independently of the right-hand recurrence. Its length-three class includes the word zero, zero, one and excludes the word of three zeros.",
+        "preparer": "site-publication-77ddf394781ba287e2803544ecffd3773a5eec28",
+        "reviewer": "site-review-v1T2AH7m7l80Q6CYeBkJzmu4P99WQtcgdTZa6aW37qA",
+        "source_sha256": "a969314090b98974f39ff1c4a81a0e3a01cf4489d0ce689f5a791f6a0aaf64bd",
+        "target_digest": "1e43b14e10bb4421bda6d2e181c9b3fd8b1133ea7bc4c55ac5ad8e8796a1a5d7"
+      },
       "source": {
         "authors": [
           "Beáta Bényi",
@@ -36,7 +60,7 @@
         "revision": "77ddf394781ba287e2803544ecffd3773a5eec28",
         "sha256": "a969314090b98974f39ff1c4a81a0e3a01cf4489d0ce689f5a791f6a0aaf64bd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e43b14e10bb4421bda6d2e181c9b3fd8b1133ea7bc4c55ac5ad8e8796a1a5d7"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length one only the initial zero is required. At the second position the earlier prefix is a singleton, so the bound permits zero or one.",
+      "clause": "weak-ascent-words",
+      "conclusion": "The Lean predicate imposes first entry zero and the same upper bound of one plus the number of weak ascents in the preceding prefix.",
+      "definitions": "The paper counts nondecreasing adjacent pairs in the prefix preceding the current position. Lean identifies the second index by its value being one more than the first.",
+      "dependencies": "The computation uses finite filtering and cardinality. At a positive zero-based index the prefix has at most one fewer adjacent pair than its length, so the element fits the finite codomain.",
+      "hypotheses": "Entries are nonnegative in the paper and natural values in Lean. In zero-based indexing, the second position of a counted pair must be strictly less than the current index.",
+      "nonvacuity": "The singleton zero and both of its legal one-step extensions instantiate the conditions. There are no adjacent pairs in an empty or singleton prefix.",
+      "quantifiers": "The first-entry condition applies whenever an index exists at position zero. The bound applies to every subsequent position of each word of the given length.",
+      "scope_and_credit": "These are the definitions introduced in Section One of the cited paper by Bényi, Mansour, and Ramírez, with the index convention changed to fit Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word is handled directly. The successor case begins at the singleton zero and uses the recursion for the remaining steps.",
+      "clause": "empty-word",
+      "conclusion": "The zero branch of the enumeration is one, the cardinality of the filtered function space at length zero.",
+      "definitions": "Functions from the empty finite index type to itself represent exactly one empty word. Both sequence predicates hold because that type has no indices.",
+      "dependencies": "This uses the empty finite function space, vacuous index conditions, and the initial zero branch of the natural-number match.",
+      "hypotheses": "There is no first index and no ordered triple in the empty word. Consequently the conditional requirements on entries never apply.",
+      "nonvacuity": "The filtered space contains the unique empty function, so the length-zero count is one and the boundary equality has a concrete witness.",
+      "quantifiers": "This boundary claim concerns length zero. The universal length quantifier in the target includes that length explicitly.",
+      "scope_and_credit": "The empty word convention is stated by the paper on page one. The target preserves it alongside the positive-length recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every word of length below three avoids this pattern. At length three the legal word of three zeros supplies an excluded occurrence.",
+      "clause": "three-equal-entries",
+      "conclusion": "Lean forbids the triple exactly when its first two and last two entries are equal, which is equivalent to all three entries being equal.",
+      "definitions": "Order isomorphism to the length-three all-equal pattern means that all three selected entries have the same value.",
+      "dependencies": "The predicate uses only order and equality in the finite index and value types. It requires no pattern-specific theorem from upstream.",
+      "hypotheses": "Indices increase strictly. The pattern places no adjacency restriction and imposes no special numerical value on the three equal entries.",
+      "nonvacuity": "The length-three word with entries zero, zero, and one satisfies avoidance, while the word of three zeros fails it.",
+      "quantifiers": "The negated existential ranges over every ordered triple of distinct positions in the word, including triples with gaps.",
+      "scope_and_credit": "The predicate specializes the general pattern definition on pages one and two to the first row of Table Two on page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Removing a position at capacity one leaves every lower-ranked choice in place. Equality at the cut counts as a weak ascent. This comparison also works when the last entry itself has no remaining capacity.",
+      "clause": "extension-state",
+      "conclusion": "Choosing a value spends one capacity, removing a depleted position. At or above the cut a weak ascent raises the bound and adds a new largest value with capacity two. The new cut equals the chosen rank.",
+      "definitions": "The list records capacities of one or two. The cut counts the available values strictly below the last entry, and the capacity list length bounds the rank.",
+      "dependencies": "Lean implements the exact list update by taking the earlier positions, retaining a one when the chosen capacity was two, dropping the old chosen position and appending a two conditionally.",
+      "hypotheses": "The prefix is weak ascent and already avoids three equal entries. Its available values are precisely the nonnegative values within the append bound with positive remaining capacity.",
+      "nonvacuity": "At the singleton zero the available values are zero and one with capacities one and two. Choosing zero exhausts that entry, while choosing one reduces its capacity to one.",
+      "quantifiers": "For each nonempty legal avoiding prefix, the transition applies once for every zero-based rank in its increasing list of available values.",
+      "scope_and_credit": "The paper supplies the weak ascent rule and avoidance definition. The capacity list and cut encode their consequences for the recurrence introduced in this formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero remaining steps the sole continuation is empty. A sum over an empty capacity list is zero for a positive remaining step count.",
+      "clause": "extension-recurrence",
+      "conclusion": "Every positive-length continuation has exactly one first rank, so summing over these disjoint choices is the displayed recurrence. Lean supplies the chosen rank as the next cut.",
+      "definitions": "The count function takes the remaining steps, a cut, and a list of capacities. Its natural recursion returns one for zero steps and sums successor states for the next step.",
+      "dependencies": "Natural-number recursion and finite summation suffice for the target expression. No upstream enumeration identity is assumed.",
+      "hypotheses": "For its counting interpretation the inputs describe an admissible prefix. Starting at the singleton zero and making legal steps preserves positive capacities of one or two.",
+      "nonvacuity": "The root capacities give two legal first choices. The recursive step thus provides the expected two sequences at length two.",
+      "quantifiers": "The recursion uses a natural number of remaining steps and takes a sum over every available rank for each positive step count.",
+      "scope_and_credit": "The recurrence specifies the proposed answer to the paper's open enumeration question. Table Two is evidence for the initial values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero has exactly the empty word. For a positive length the first entry is fixed at zero, leaving the stated number of additional steps and the natural initial capacities.",
+      "clause": "all-lengths-enumeration",
+      "conclusion": "The Lean equality identifies the actual count with the claimed recursively specified value for every length. Its proof direction establishes that equality.",
+      "definitions": "The left side is the finite cardinality of the weak ascent words avoiding the all-equal pattern. The right side uses one at length zero and the recursion from the singleton zero otherwise.",
+      "dependencies": "The statement depends on the weak ascent filter, the triple avoidance filter, the natural recursion and the singleton-prefix initialization at lines seventeen through twenty of Target.",
+      "hypotheses": "Words meet both exact defining predicates. The finite value bound is justified by the prefix inequality and therefore includes every permitted word of the fixed length.",
+      "nonvacuity": "The left side counts actual objects and the right side is a specified natural number at each length. The table's positive-length values provide finite cross-checks.",
+      "quantifiers": "The target asserts the equality for every natural number length. The displayed successor case ranges over all natural numbers of remaining steps.",
+      "scope_and_credit": "Section Three and the first row of Table Two give the original open subquestion. The precise recurrence is the formalization's proposed answer for the entire length range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "858c03eea288c0b7035eee5027bbfc62f16cbf972ad194874d459bae4af631ed",
+  "repository": "lean4human/L4H-20261211-055638-7F46-CountWeakAscentSequencesAvoidingThreeEqualEntries",
+  "reviewer_operation": "site-review-v1T2AH7m7l80Q6CYeBkJzmu4P99WQtcgdTZa6aW37qA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper defines weak ascent words, the empty word, and subsequence pattern avoidance on pages one and two. The opening of Section Three and the first row of Table Two ask for the enumeration of the all-equal pattern. The frozen target quantifies over all lengths, applies both defining filters, and gives an explicit recurrence with the empty and singleton starting cases. The recurrence follows the ranks of legal extensions and preserves the full class of words.",
+  "source_digest": "a969314090b98974f39ff1c4a81a0e3a01cf4489d0ce689f5a791f6a0aaf64bd",
+  "target_id": "proposition"
+}
