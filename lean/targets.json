@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055638-7F46-CountWeakAscentSequencesAvoidingThreeEqualEntries",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine $w_{000}(n)$ for every $n\\ge 0$. The Lean target expresses the enumeration through the following recurrence.\n\nAfter a nonempty prefix, let $H$ be one plus the number of weak ascents in the prefix. List the nonnegative values at most $H$ that have occurred fewer than twice, in increasing order. Let $c$ record how many more times each listed value may occur, either one or two, and let $L$ be the length of this list. Let $b$ be the number of listed values strictly less than the last entry of the prefix. Index $c$ from zero.\n\nFor each $0\\le j<L$, form $c^{(j,b)}$ by decreasing entry $j$ by one and removing it if it reaches zero. Append an entry equal to two if $j\\ge b$. Define\n$$\nF_0(b,c)=1,\\qquad\nF_{r+1}(b,c)=\\sum_{0\\le j<L} F_r\\bigl(j,c^{(j,b)}\\bigr)\n\\qquad (r\\ge 0).\n$$\nProve that the enumeration is\n$$\nw_{000}(0)=1,\\qquad w_{000}(m+1)=F_m\\bigl(0,(1,2)\\bigr)\n\\qquad (m\\ge 0).\n$$",
+          "title": "Counting weak ascent sequences avoiding three equal entries",
+          "value": "The target gives an exact recurrence for every length using only the remaining allowed multiplicities and the number of available values below the last entry."
+        },
+        "zh": {
+          "statement": "求每个 $n\\ge 0$ 的 $w_{000}(n)$。Lean 目标用以下递推表达这一计数。\n\n给定非空前缀，令 $H$ 为前缀中弱上升的次数加一。将不超过 $H$ 且在前缀中出现不足两次的非负整数从小到大排列。用列表 $c$ 记录这些值还能出现的次数，每项为一或二。记列表长度为 $L$，记其中严格小于前缀末项的值的个数为 $b$。列表 $c$ 的下标从零开始。\n\n对每个 $0\\le j<L$，将第 $j$ 项减一，若减为零则删除该项。若 $j\\ge b$，再在末尾添一项二。所得列表记为 $c^{(j,b)}$。定义\n$$\nF_0(b,c)=1,\\qquad\nF_{r+1}(b,c)=\\sum_{0\\le j<L} F_r\\bigl(j,c^{(j,b)}\\bigr)\n\\qquad (r\\ge 0).\n$$\n证明所求计数为\n$$\nw_{000}(0)=1,\\qquad w_{000}(m+1)=F_m\\bigl(0,(1,2)\\bigr)\n\\qquad (m\\ge 0).\n$$",
+          "title": "规避三个相等项的弱上升序列计数",
+          "value": "目标给出适用于每个长度的精确递推。状态只记录各可选值还能出现的次数，以及严格小于前缀末项的可选值个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Beáta Bényi",
+          "Toufik Mansour",
+          "José L. Ramírez"
+        ],
+        "locator": "Section Three, opening enumeration question and first row of Table Two on page fifteen. Definitions in Section One on pages one and two.",
+        "path": "README.md",
+        "prior_credit": "Bényi, Mansour, and Ramírez posed the enumeration question and tabulated its first ten positive-length values. The recurrence was derived for this formalization.",
+        "revision": "77ddf394781ba287e2803544ecffd3773a5eec28",
+        "sha256": "a969314090b98974f39ff1c4a81a0e3a01cf4489d0ce689f5a791f6a0aaf64bd"
+      },
+      "state": "preparing",
+      "target_digest": "1e43b14e10bb4421bda6d2e181c9b3fd8b1133ea7bc4c55ac5ad8e8796a1a5d7"
+    }
+  }
 }
