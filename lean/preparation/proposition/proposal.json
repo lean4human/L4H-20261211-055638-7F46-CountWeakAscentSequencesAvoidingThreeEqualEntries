@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 0$. For $n\\ge 1$, a weak ascent sequence is a word $x_1,\\ldots,x_n$ of nonnegative integers with $x_1=0$ and\n$$\nx_i\\le 1+\\#\\{j:1\\le j<i-1,\\ x_j\\le x_{j+1}\\}\n\\qquad (2\\le i\\le n).\n$$",
+      "id": "weak-ascent-words",
+      "lean_fragment": "  let weakAscent (n : ℕ) (x : Fin n → Fin n) : Prop :=\n    (∀ i : Fin n, i.val = 0 → (x i).val = 0) ∧\n    ∀ i : Fin n, 0 < i.val →\n      (x i).val ≤ 1 + ((Finset.univ : Finset (Fin n)).filter (fun j =>\n        ∃ k : Fin n, k.val = j.val + 1 ∧ k < i ∧ x j ≤ x k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty word is the unique weak ascent sequence of length zero.",
+      "id": "empty-word",
+      "lean_fragment": "  let enumeration : ℕ → ℕ := fun n =>\n    match n with\n    | 0 => 1\n    | Nat.succ m => count m 0 [1, 2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word avoids the pattern $000$ if there are no indices $1\\le i<j<k\\le n$ with $x_i=x_j=x_k$.",
+      "id": "three-equal-entries",
+      "lean_fragment": "  let avoidsThreeEqual (n : ℕ) (x : Fin n → Fin n) : Prop :=\n    ¬ ∃ i j k : Fin n, i < j ∧ j < k ∧ x i = x j ∧ x j = x k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After a nonempty prefix, let $H$ be one plus the number of weak ascents in the prefix. List the nonnegative values at most $H$ that have occurred fewer than twice, in increasing order. Let $c$ record how many more times each listed value may occur, either one or two, and let $L$ be the length of this list. Let $b$ be the number of listed values strictly less than the last entry of the prefix. Index $c$ from zero.\n\nFor each $0\\le j<L$, form $c^{(j,b)}$ by decreasing entry $j$ by one and removing it if it reaches zero. Append an entry equal to two if $j\\ge b$. Define",
+      "id": "extension-state",
+      "lean_fragment": "      (fun _ previous cut capacities =>\n        (Finset.range capacities.length).sum (fun j =>\n          let updated :=\n            capacities.take j ++\n              (if capacities.getD j 0 = 2 then [1] else []) ++\n              capacities.drop (j + 1) ++\n              (if cut ≤ j then [2] else [])\n          previous j updated))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF_0(b,c)=1,\\qquad\nF_{r+1}(b,c)=\\sum_{0\\le j<L} F_r\\bigl(j,c^{(j,b)}\\bigr)\n\\qquad (r\\ge 0).\n$$",
+      "id": "extension-recurrence",
+      "lean_fragment": "  let count : ℕ → ℕ → List ℕ → ℕ :=\n    Nat.rec\n      (motive := fun _ => ℕ → List ℕ → ℕ)\n      (fun _ _ => 1)\n      (fun _ previous cut capacities =>\n        (Finset.range capacities.length).sum (fun j =>\n          let updated :=\n            capacities.take j ++\n              (if capacities.getD j 0 = 2 then [1] else []) ++\n              capacities.drop (j + 1) ++\n              (if cut ≤ j then [2] else [])\n          previous j updated))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the enumeration is\n$$\nw_{000}(0)=1,\\qquad w_{000}(m+1)=F_m\\bigl(0,(1,2)\\bigr)\n\\qquad (m\\ge 0).\n$$",
+      "id": "all-lengths-enumeration",
+      "lean_fragment": "  exact ∀ n : ℕ,\n    ((Finset.univ : Finset (Fin n → Fin n)).filter\n      (fun x => weakAscent n x ∧ avoidsThreeEqual n x)).card = enumeration n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-77ddf394781ba287e2803544ecffd3773a5eec28",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the count at every nonnegative length by a finite recurrence using the remaining allowed occurrences and the number of available values below the last entry.",
+      "credit": "Beáta Bényi, Toufik Mansour, and José L. Ramírez posed the enumeration question and tabulated the first ten positive lengths. The recurrence was developed for this formalization.",
+      "motivation": "Weak ascent sequences allow adjacent equal entries to contribute to future append bounds. Counting those with at most two occurrences of each value is among the enumeration questions left open in the paper.",
+      "statement": "Determine $w_{000}(n)$ for every $n\\ge 0$. The Lean target expresses the enumeration through the following recurrence.\n\nAfter a nonempty prefix, let $H$ be one plus the number of weak ascents in the prefix. List the nonnegative values at most $H$ that have occurred fewer than twice, in increasing order. Let $c$ record how many more times each listed value may occur, either one or two, and let $L$ be the length of this list. Let $b$ be the number of listed values strictly less than the last entry of the prefix. Index $c$ from zero.\n\nFor each $0\\le j<L$, form $c^{(j,b)}$ by decreasing entry $j$ by one and removing it if it reaches zero. Append an entry equal to two if $j\\ge b$. Define\n$$\nF_0(b,c)=1,\\qquad\nF_{r+1}(b,c)=\\sum_{0\\le j<L} F_r\\bigl(j,c^{(j,b)}\\bigr)\n\\qquad (r\\ge 0).\n$$\nProve that the enumeration is\n$$\nw_{000}(0)=1,\\qquad w_{000}(m+1)=F_m\\bigl(0,(1,2)\\bigr)\n\\qquad (m\\ge 0).\n$$",
+      "title": "Counting weak ascent sequences avoiding three equal entries"
+    },
+    "zh": {
+      "contribution": "目标用有限递推刻画每个非负长度的计数。递推记录各可选值还可出现的次数，以及严格小于当前末项的可选值个数。",
+      "credit": "贝娅塔·贝尼、图菲克·曼苏尔和何塞·拉米雷斯提出了这一枚举问题，并列出前十个正长度的计数。递推为本次形式化给出。",
+      "motivation": "弱上升序列中的相邻相等项也计作弱上升，并会影响后续可追加值的上界。枚举每个值至多出现两次的弱上升序列，是论文留下的开放问题之一。",
+      "statement": "求每个 $n\\ge 0$ 的 $w_{000}(n)$。Lean 目标用以下递推表达这一计数。\n\n给定非空前缀，令 $H$ 为前缀中弱上升的次数加一。将不超过 $H$ 且在前缀中出现不足两次的非负整数从小到大排列。用列表 $c$ 记录这些值还能出现的次数，每项为一或二。记列表长度为 $L$，记其中严格小于前缀末项的值的个数为 $b$。列表 $c$ 的下标从零开始。\n\n对每个 $0\\le j<L$，将第 $j$ 项减一，若减为零则删除该项。若 $j\\ge b$，再在末尾添一项二。所得列表记为 $c^{(j,b)}$。定义\n$$\nF_0(b,c)=1,\\qquad\nF_{r+1}(b,c)=\\sum_{0\\le j<L} F_r\\bigl(j,c^{(j,b)}\\bigr)\n\\qquad (r\\ge 0).\n$$\n证明所求计数为\n$$\nw_{000}(0)=1,\\qquad w_{000}(m+1)=F_m\\bigl(0,(1,2)\\bigr)\n\\qquad (m\\ge 0).\n$$",
+      "title": "规避三个相等项的弱上升序列计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055638-7F46-CountWeakAscentSequencesAvoidingThreeEqualEntries",
+  "review_scope": {
+    "boundary_cases": "The unique empty function supplies the length-zero count. A singleton zero has available values zero and one with remaining capacities one and two. The cut is zero and every zero-step extension count is one.",
+    "correspondence": {
+      "conclusion": "At every length the cardinality equals the explicit recurrence value. Length zero has value one, and positive lengths start at the singleton zero.",
+      "correspondence": "Each paper definition is represented explicitly. The finite codomain preserves the full class because the weak ascent bound limits each entry to at most its zero-based index.",
+      "definitions": "The Lean filters express the same weak ascent words and the same forbidden triples. The recursion expresses an exact enumeration via remaining occurrence capacities and the rank threshold for a new weak ascent.",
+      "hypotheses": "Lengths and entries are nonnegative, nonempty words start at zero, and each later entry is bounded by one plus the weak ascents wholly inside the preceding prefix.",
+      "reviewer": "site-review-v1T2AH7m7l80Q6CYeBkJzmu4P99WQtcgdTZa6aW37qA",
+      "scope": "The target answers the independently listed all-equal pattern case on page fifteen. Conjecture Three Point One concerns a different avoidance condition and compares its count with semi-Baxter permutations.",
+      "source_statement": "Section Three asks for the enumeration of the remaining length-three patterns. The first row of Table Two identifies the all-equal pattern, and Section One defines the counts and the empty word."
+    },
+    "dependencies": "The target imports Mathlib for natural recursion, finite types, finite filtering and finite summation. The paper defines the class and poses its enumeration question. The recurrence has an explicit base and transition.",
+    "domains": "Natural lengths index finite words of natural entries. At a positive zero-based index the preceding prefix has at most the index minus one adjacent pairs, so the allowed entry is at most that index. This validates the finite codomain.",
+    "nonvacuity": "The left side counts words defined independently of the right-hand recurrence. Its length-three class includes the word zero, zero, one and excludes the word of three zeros.",
+    "preparer": "site-publication-77ddf394781ba287e2803544ecffd3773a5eec28",
+    "reviewer": "site-review-v1T2AH7m7l80Q6CYeBkJzmu4P99WQtcgdTZa6aW37qA",
+    "source_sha256": "a969314090b98974f39ff1c4a81a0e3a01cf4489d0ce689f5a791f6a0aaf64bd",
+    "target_digest": "1e43b14e10bb4421bda6d2e181c9b3fd8b1133ea7bc4c55ac5ad8e8796a1a5d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Beáta Bényi",
+      "Toufik Mansour",
+      "José L. Ramírez"
+    ],
+    "locator": "Section Three, opening enumeration question and first row of Table Two on page fifteen. Definitions in Section One on pages one and two.",
+    "path": "README.md",
+    "prior_credit": "Bényi, Mansour, and Ramírez posed the enumeration question and tabulated its first ten positive-length values. The recurrence was derived for this formalization.",
+    "revision": "77ddf394781ba287e2803544ecffd3773a5eec28",
+    "sha256": "a969314090b98974f39ff1c4a81a0e3a01cf4489d0ce689f5a791f6a0aaf64bd"
+  },
+  "source_digest": "a969314090b98974f39ff1c4a81a0e3a01cf4489d0ce689f5a791f6a0aaf64bd",
+  "sources": {
+    "README.md": {
+      "sha256": "a969314090b98974f39ff1c4a81a0e3a01cf4489d0ce689f5a791f6a0aaf64bd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let count : ℕ → ℕ → List ℕ → ℕ :=\n    Nat.rec\n      (motive := fun _ => ℕ → List ℕ → ℕ)\n      (fun _ _ => 1)\n      (fun _ previous cut capacities =>\n        (Finset.range capacities.length).sum (fun j =>\n          let updated :=\n            capacities.take j ++\n              (if capacities.getD j 0 = 2 then [1] else []) ++\n              capacities.drop (j + 1) ++\n              (if cut ≤ j then [2] else [])\n          previous j updated))\n  let enumeration : ℕ → ℕ := fun n =>\n    match n with\n    | 0 => 1\n    | Nat.succ m => count m 0 [1, 2]\n  let weakAscent (n : ℕ) (x : Fin n → Fin n) : Prop :=\n    (∀ i : Fin n, i.val = 0 → (x i).val = 0) ∧\n    ∀ i : Fin n, 0 < i.val →\n      (x i).val ≤ 1 + ((Finset.univ : Finset (Fin n)).filter (fun j =>\n        ∃ k : Fin n, k.val = j.val + 1 ∧ k < i ∧ x j ≤ x k)).card\n  let avoidsThreeEqual (n : ℕ) (x : Fin n → Fin n) : Prop :=\n    ¬ ∃ i j k : Fin n, i < j ∧ j < k ∧ x i = x j ∧ x j = x k\n  exact ∀ n : ℕ,\n    ((Finset.univ : Finset (Fin n → Fin n)).filter\n      (fun x => weakAscent n x ∧ avoidsThreeEqual n x)).card = enumeration n\n",
+    "state": "preparing",
+    "target_digest": "1e43b14e10bb4421bda6d2e181c9b3fd8b1133ea7bc4c55ac5ad8e8796a1a5d7"
+  },
+  "target_id": "proposition"
+}
